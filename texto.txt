@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Para Tayna e Isadora 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+  text-align: center;
+  color: white;
+  overflow-x: hidden;
+}
+
+.coracao {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  animation: cair linear infinite;
+}
+
+@keyframes cair {
+  to { transform: translateY(110vh); }
+}
+
+.login { margin-top: 100px; }
+
+.conteudo {
+  display: none;
+  padding: 20px;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 10px;
+}
+
+.galeria img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.galeria img:hover {
+  transform: scale(1.05);
+}
+
+.heart-btn {
+  font-size: 30px;
+  cursor: pointer;
+  margin: 20px;
+}
+
+.bebe {
+  font-size: 28px;
+  animation: brilho 2s infinite;
+}
+
+@keyframes brilho {
+  0% {color: #fff;}
+  50% {color: #ff4d6d;}
+  100% {color: #fff;}
+}
+
+button, input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login">
+  <h1>💖 Nosso Cantinho 💖</h1>
+  <p>Digite a senha</p>
+  <input type="password" id="senha">
+  <br><br>
+  <button onclick="entrar()">Entrar</button>
+</div>
+
+<div class="conteudo" id="conteudo">
+
+  <h1>Para Tayna 💖</h1>
+  <h2 class="bebe">✨ Isadora ✨</h2>
+
+  <p>
+    Vocês são minha vida, meu amor e minha felicidade 💕  
+    Amo vocês mais que tudo nesse mundo ❤️
+  </p>
+
+  <div class="heart-btn" onclick="clicar()">❤️</div>
+
+  <div class="galeria">
+    <img src="tayna1.jpg">
+    <img src="tayna2.jpg">
+    <img src="tayna3.jpg">
+  </div>
+
+</div>
+
+<audio id="musica" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function entrar() {
+  var senha = document.getElementById("senha").value;
+
+  if (senha === "0319") {
+    document.querySelector(".login").style.display = "none";
+    document.getElementById("conteudo").style.display = "block";
+    document.getElementById("musica").play();
+    iniciarCoracoes();
+  } else {
+    alert("Senha incorreta 💔");
+  }
+}
+
+function clicar() {
+  alert("Eu amo vocês 💖");
+}
+
+function iniciarCoracoes() {
+  setInterval(() => {
+    let coracao = document.createElement("div");
+    coracao.classList.add("coracao");
+    coracao.innerHTML = "💖";
+
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.fontSize = (Math.random() * 20 + 10) + "px";
+    coracao.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    document.body.appendChild(coracao);
+
+    setTimeout(() => { coracao.remove(); }, 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
